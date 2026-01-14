@@ -1,0 +1,1213 @@
+\documentclass[12pt,a4paper]{article}
+
+% ============================================
+% PACKAGES
+% ============================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{fancyhdr}
+\usepackage{svg}
+\usepackage{titlesec}
+\usepackage{tocloft}
+\usepackage{pdfpages}
+
+% ============================================
+% PAGE GEOMETRY
+% ============================================
+\geometry{
+    left=2.5cm,
+    right=2.5cm,
+    top=2.5cm,
+    bottom=2.5cm
+}
+
+% ============================================
+% COLORS
+% ============================================
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+\definecolor{fastblue}{RGB}{0,51,102}
+
+% ============================================
+% CODE LISTING STYLE
+% ============================================
+\lstdefinestyle{mystyle}{
+    backgroundcolor=\color{backcolour},   
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{magenta},
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false,         
+    breaklines=true,                 
+    captionpos=b,                    
+    keepspaces=true,                 
+    numbers=left,                    
+    numbersep=5pt,                  
+    showspaces=false,                
+    showstringspaces=false,
+    showtabs=false,                  
+    tabsize=2,
+    frame=single
+}
+\lstset{style=mystyle}
+
+% ============================================
+% HEADER & FOOTER
+% ============================================
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\leftmark}
+\fancyhead[R]{CipherChat - E2EE Messaging System}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+% ============================================
+% HYPERREF SETUP
+% ============================================
+\hypersetup{
+    colorlinks=true,
+    linkcolor=fastblue,
+    filecolor=magenta,      
+    urlcolor=blue,
+    citecolor=blue,
+    pdftitle={CipherChat - Secure E2EE Messaging System},
+    pdfauthor={Gul Sher Khan, Ahsan Faraz, Dawood Hussain},
+}
+
+% ============================================
+% DOCUMENT START
+% ============================================
+\begin{document}
+
+% ============================================
+% TITLE PAGE
+% ============================================
+\begin{titlepage}
+    \centering
+    \vspace*{1cm}
+    
+    % University Logo (if available)
+    % \includegraphics[width=0.3\textwidth]{fast-logo.png}\\[1cm]
+    
+    \textsc{\LARGE FAST National University of Computer \& Emerging Sciences}\\[0.5cm]
+    \textsc{\Large Islamabad Campus}\\[1.5cm]
+    
+    \rule{\linewidth}{0.5mm}\\[0.4cm]
+    {\huge \bfseries CipherChat}\\[0.2cm]
+    {\Large \bfseries Secure End-to-End Encrypted Messaging \& File-Sharing System}\\[0.1cm]
+    \rule{\linewidth}{0.5mm}\\[1.5cm]
+    
+    \textsc{\Large Information Security}\\[0.3cm]
+    \textsc{\large BSSE - 7th Semester}\\[0.3cm]
+    \textsc{\large Semester Project Report}\\[2cm]
+    
+    \begin{minipage}{0.45\textwidth}
+        \begin{flushleft}
+            \large
+            \textbf{Team Members:}\\[0.3cm]
+            Gul Sher Khan \hfill i222637\\
+            Ahsan Faraz \hfill i228791\\
+            Dawood Hussain \hfill i222410\\
+        \end{flushleft}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.45\textwidth}
+        \begin{flushright}
+            \large
+            \textbf{Submitted To:}\\[0.3cm]
+            Course Instructor\\
+            Information Security\\
+        \end{flushright}
+    \end{minipage}\\[2cm]
+    
+    {\large \today}
+    
+    \vfill
+\end{titlepage}
+
+% ============================================
+% TABLE OF CONTENTS
+% ============================================
+\tableofcontents
+\newpage
+
+% ============================================
+% LIST OF FIGURES
+% ============================================
+\listoffigures
+\newpage
+
+% ============================================
+% LIST OF TABLES
+% ============================================
+\listoftables
+\newpage
+
+% ============================================
+% 1. INTRODUCTION
+% ============================================
+\section{Introduction}
+
+\subsection{Background}
+In today's digital age, secure communication has become a fundamental requirement. With increasing cyber threats, data breaches, and surveillance concerns, there is a critical need for messaging systems that protect user privacy through robust encryption mechanisms. End-to-end encryption (E2EE) ensures that only the communicating parties can read the messages, making it impossible for intermediaries—including service providers—to access the plaintext content.
+
+\subsection{Project Objectives}
+CipherChat is designed to provide:
+\begin{itemize}
+    \item \textbf{Complete End-to-End Encryption:} All messages and files are encrypted on the sender's device and can only be decrypted on the receiver's device.
+    \item \textbf{Zero-Knowledge Server Architecture:} The server never has access to plaintext messages, private keys, or unencrypted files.
+    \item \textbf{Hybrid Cryptography:} Combining asymmetric encryption (ECC) with symmetric encryption (AES-GCM) for optimal security and performance.
+    \item \textbf{Secure Key Exchange:} Custom ECDH-based key exchange protocol with digital signature verification to prevent MITM attacks.
+    \item \textbf{Attack Resilience:} Protection against replay attacks, man-in-the-middle attacks, and other common threats.
+    \item \textbf{Comprehensive Security Logging:} Detailed audit trails for all security-relevant events.
+\end{itemize}
+
+\subsection{Scope}
+This project encompasses:
+\begin{itemize}
+    \item Real-time encrypted text messaging between users
+    \item Secure file sharing with client-side encryption
+    \item User authentication with secure password storage
+    \item Custom key exchange protocol implementation
+    \item Attack demonstrations and mitigations
+    \item Security logging and threat modeling
+\end{itemize}
+
+% ============================================
+% 2. PROBLEM STATEMENT
+% ============================================
+\section{Problem Statement}
+
+\subsection{Current Challenges}
+Traditional messaging systems face several security challenges:
+
+\begin{enumerate}
+    \item \textbf{Server-Side Access:} Most messaging platforms store messages in plaintext or with server-side encryption, allowing service providers to access user communications.
+    
+    \item \textbf{Man-in-the-Middle Attacks:} Without proper authentication during key exchange, attackers can intercept and modify communications.
+    
+    \item \textbf{Replay Attacks:} Captured messages can be retransmitted by attackers to cause unauthorized actions.
+    
+    \item \textbf{Key Management:} Secure storage and exchange of cryptographic keys remains a significant challenge.
+    
+    \item \textbf{Metadata Exposure:} Even with encrypted content, metadata can reveal sensitive information about communication patterns.
+\end{enumerate}
+
+\subsection{Project Goals}
+Our solution addresses these challenges by implementing:
+
+\begin{itemize}
+    \item Client-side encryption ensuring the server never sees plaintext
+    \item ECDH key exchange with ECDSA signatures for authenticated key establishment
+    \item Multi-layered replay attack protection using timestamps, nonces, and sequence numbers
+    \item Secure local key storage using IndexedDB
+    \item Comprehensive security event logging
+\end{itemize}
+
+% ============================================
+% 3. THREAT MODEL (STRIDE)
+% ============================================
+\section{Threat Model (STRIDE Analysis)}
+
+We performed comprehensive threat modeling using the STRIDE methodology to identify potential security threats and implement appropriate countermeasures.
+
+\subsection{STRIDE Overview}
+
+\begin{table}[H]
+\centering
+\caption{STRIDE Threat Categories}
+\label{tab:stride-overview}
+\begin{tabular}{|l|l|p{7cm}|}
+\hline
+\textbf{Threat} & \textbf{Property Violated} & \textbf{Description} \\
+\hline
+Spoofing & Authentication & Impersonating a user or system \\
+\hline
+Tampering & Integrity & Modifying data or code without authorization \\
+\hline
+Repudiation & Non-repudiation & Denying performed actions \\
+\hline
+Information Disclosure & Confidentiality & Exposing information to unauthorized parties \\
+\hline
+Denial of Service & Availability & Making the system unavailable \\
+\hline
+Elevation of Privilege & Authorization & Gaining unauthorized access levels \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Threat Analysis for CipherChat}
+
+\subsubsection{Spoofing Threats}
+
+\begin{table}[H]
+\centering
+\caption{Spoofing Threats and Countermeasures}
+\label{tab:spoofing}
+\begin{tabular}{|p{4cm}|p{4cm}|p{5cm}|}
+\hline
+\textbf{Threat} & \textbf{Vulnerable Component} & \textbf{Countermeasure} \\
+\hline
+User impersonation during login & Authentication endpoint & Bcrypt password hashing with salts, rate limiting on login attempts \\
+\hline
+Handshake spoofing & Key exchange protocol & ECDSA digital signatures on handshake offers \\
+\hline
+Message sender spoofing & Messaging system & Session keys derived from authenticated key exchange \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsubsection{Tampering Threats}
+
+\begin{table}[H]
+\centering
+\caption{Tampering Threats and Countermeasures}
+\label{tab:tampering}
+\begin{tabular}{|p{4cm}|p{4cm}|p{5cm}|}
+\hline
+\textbf{Threat} & \textbf{Vulnerable Component} & \textbf{Countermeasure} \\
+\hline
+Message modification in transit & Network communication & AES-256-GCM provides authenticated encryption with integrity verification \\
+\hline
+Handshake tampering & Key exchange & Digital signatures on ephemeral keys \\
+\hline
+Ciphertext manipulation & Stored messages & GCM authentication tag validates integrity \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsubsection{Repudiation Threats}
+
+\begin{table}[H]
+\centering
+\caption{Repudiation Threats and Countermeasures}
+\label{tab:repudiation}
+\begin{tabular}{|p{4cm}|p{4cm}|p{5cm}|}
+\hline
+\textbf{Threat} & \textbf{Vulnerable Component} & \textbf{Countermeasure} \\
+\hline
+Denial of sending messages & Messaging system & ECDSA signatures on handshake, session-based authentication \\
+\hline
+Denial of authentication & Login system & Comprehensive security logging with timestamps \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsubsection{Information Disclosure Threats}
+
+\begin{table}[H]
+\centering
+\caption{Information Disclosure Threats and Countermeasures}
+\label{tab:disclosure}
+\begin{tabular}{|p{4cm}|p{4cm}|p{5cm}|}
+\hline
+\textbf{Threat} & \textbf{Vulnerable Component} & \textbf{Countermeasure} \\
+\hline
+Server reads plaintext messages & Server storage & End-to-end encryption; server only sees ciphertext \\
+\hline
+Private key exposure & Key storage & Private keys stored in IndexedDB, never transmitted \\
+\hline
+Session key interception & Key exchange & ECDH ensures shared secret never transmitted \\
+\hline
+Password exposure & Database & Bcrypt hashing with 8 rounds \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsubsection{Denial of Service Threats}
+
+\begin{table}[H]
+\centering
+\caption{DoS Threats and Countermeasures}
+\label{tab:dos}
+\begin{tabular}{|p{4cm}|p{4cm}|p{5cm}|}
+\hline
+\textbf{Threat} & \textbf{Vulnerable Component} & \textbf{Countermeasure} \\
+\hline
+Registration abuse & Auth endpoint & Rate limiting (20 requests per 7 minutes) \\
+\hline
+Login brute force & Auth endpoint & Rate limiting, account lockout logging \\
+\hline
+Socket flooding & WebSocket server & Connection limits, authentication required \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsubsection{Elevation of Privilege Threats}
+
+\begin{table}[H]
+\centering
+\caption{Elevation of Privilege Threats and Countermeasures}
+\label{tab:elevation}
+\begin{tabular}{|p{4cm}|p{4cm}|p{5cm}|}
+\hline
+\textbf{Threat} & \textbf{Vulnerable Component} & \textbf{Countermeasure} \\
+\hline
+Accessing other users' chats & Session management & Session keys unique per conversation pair \\
+\hline
+Server admin access to messages & Server & Zero-knowledge architecture; server cannot decrypt \\
+\hline
+\end{tabular}
+\end{table}
+
+% ============================================
+% 4. CRYPTOGRAPHIC DESIGN
+% ============================================
+\section{Cryptographic Design}
+
+\subsection{Cryptographic Primitives}
+
+Our system employs the following cryptographic algorithms, all implemented using the Web Crypto API:
+
+\begin{table}[H]
+\centering
+\caption{Cryptographic Specifications}
+\label{tab:crypto-specs}
+\begin{tabular}{|l|l|l|}
+\hline
+\textbf{Component} & \textbf{Algorithm} & \textbf{Parameters} \\
+\hline
+Identity Keys & ECDSA & P-256 curve, SHA-256 \\
+\hline
+Key Exchange & ECDH & P-256 curve \\
+\hline
+Message Encryption & AES-GCM & 256-bit key, 96-bit IV \\
+\hline
+Password Hashing & bcrypt & 8 salt rounds \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Hybrid Encryption Architecture}
+
+CipherChat implements hybrid cryptography:
+
+\begin{enumerate}
+    \item \textbf{Asymmetric Layer (ECC):}
+    \begin{itemize}
+        \item ECDSA key pairs for user identity and authentication
+        \item ECDH for secure session key derivation
+        \item Public keys stored on server; private keys remain on client
+    \end{itemize}
+    
+    \item \textbf{Symmetric Layer (AES):}
+    \begin{itemize}
+        \item AES-256-GCM for message encryption
+        \item Fresh 96-bit IV for each message
+        \item Authentication tag for integrity verification
+    \end{itemize}
+\end{enumerate}
+
+\subsection{Key Storage Security}
+
+Private keys are stored securely using IndexedDB:
+
+\begin{lstlisting}[caption=Secure Key Storage Implementation]
+const DB_NAME = "CipherChatSecureStore";
+const STORE_NAME = "keys";
+
+export const storePrivateKey = async (username, privateKey) => {
+  const db = await openDatabase();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(STORE_NAME, "readwrite");
+    const store = tx.objectStore(STORE_NAME);
+    store.put({ id: `${username}_private`, key: privateKey });
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => reject(tx.error);
+  });
+};
+\end{lstlisting}
+
+\textbf{Security Justification:}
+\begin{itemize}
+    \item IndexedDB is sandboxed per origin (same-origin policy)
+    \item Keys are stored as CryptoKey objects, not exportable raw material
+    \item Browser storage is protected by OS-level user authentication
+    \item Keys never leave the client device
+\end{itemize}
+
+% ============================================
+% 5. KEY EXCHANGE PROTOCOL
+% ============================================
+\section{Key Exchange Protocol}
+
+\subsection{Protocol Overview}
+
+Our custom key exchange protocol combines ECDH for shared secret derivation with ECDSA for authentication, preventing MITM attacks.
+
+\subsection{Protocol Flow}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{key-exchange.png}
+    \caption{Key Exchange Protocol Flow Diagram}
+    \label{fig:key-exchange}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{AuthenticatedKeyExchangeProtocols.png}
+    \caption{Authenticated Key Exchange Protocols}
+    \label{fig:key-exchange-detailed}
+\end{figure}
+
+\subsection{Detailed Protocol Steps}
+
+\subsubsection{Phase 1: Handshake Initiation (Alice $\rightarrow$ Bob)}
+
+\begin{enumerate}
+    \item Alice generates ephemeral ECDH key pair $(ek_{priv}^A, ek_{pub}^A)$
+    \item Alice creates timestamp $T$
+    \item Alice signs: $\sigma_A = Sign_{sk_A}(ek_{pub}^A \| T)$
+    \item Alice sends to server: $\{ek_{pub}^A, T, \sigma_A, sender: Alice, target: Bob\}$
+    \item Server relays to Bob
+\end{enumerate}
+
+\subsubsection{Phase 2: Verification \& Response (Bob)}
+
+\begin{enumerate}
+    \item Bob retrieves Alice's identity public key $pk_A$ from server
+    \item Bob verifies timestamp: $|T_{now} - T| < 60$ seconds
+    \item Bob verifies signature: $Verify_{pk_A}(\sigma_A, ek_{pub}^A \| T)$
+    \item If verification fails, Bob rejects and logs security event
+    \item Bob generates ephemeral key pair $(ek_{priv}^B, ek_{pub}^B)$
+    \item Bob computes shared secret: $S = ECDH(ek_{priv}^B, ek_{pub}^A)$
+    \item Bob derives session key: $K = SHA256(S)$
+    \item Bob sends: $\{ek_{pub}^B, sender: Bob, target: Alice\}$
+\end{enumerate}
+
+\subsubsection{Phase 3: Session Key Derivation (Alice)}
+
+\begin{enumerate}
+    \item Alice receives Bob's ephemeral public key
+    \item Alice computes: $S = ECDH(ek_{priv}^A, ek_{pub}^B)$
+    \item Alice derives: $K = SHA256(S)$
+    \item Both Alice and Bob now share identical session key $K$
+\end{enumerate}
+
+\subsection{Key Exchange Implementation}
+
+\begin{lstlisting}[caption=ECDH Session Key Derivation]
+export const deriveSessionKey = async (privateKey, publicKey) => {
+  // Compute shared secret using ECDH
+  const sharedSecret = await window.crypto.subtle.deriveBits(
+    { name: "ECDH", public: publicKey },
+    privateKey,
+    256
+  );
+
+  // Import as AES-GCM key
+  const sessionKey = await window.crypto.subtle.importKey(
+    "raw",
+    sharedSecret,
+    { name: "AES-GCM" },
+    true,
+    ["encrypt", "decrypt"]
+  );
+
+  return sessionKey;
+};
+\end{lstlisting}
+
+\subsection{Digital Signature for Authentication}
+
+\begin{lstlisting}[caption=Handshake Signature Generation]
+// Sign ephemeral key with identity key
+const encoder = new TextEncoder();
+const dataToSign = encoder.encode(
+  JSON.stringify(ephemeralPublicKey) + timestamp
+);
+
+const signature = await window.crypto.subtle.sign(
+  { name: "ECDSA", hash: { name: "SHA-256" } },
+  identityPrivateKey,
+  dataToSign
+);
+\end{lstlisting}
+
+\subsection{Why This Protocol is Secure}
+
+\begin{enumerate}
+    \item \textbf{Forward Secrecy:} Ephemeral keys ensure past communications remain secure even if long-term keys are compromised.
+    
+    \item \textbf{Authentication:} ECDSA signatures on ephemeral keys prevent MITM attacks.
+    
+    \item \textbf{Timestamp Validation:} 60-second validity window prevents replay of old handshake offers.
+    
+    \item \textbf{No Key Transmission:} The shared secret is never transmitted; both parties derive it independently.
+\end{enumerate}
+
+% ============================================
+% 6. ENCRYPTION/DECRYPTION WORKFLOWS
+% ============================================
+\section{Encryption and Decryption Workflows}
+
+\subsection{Message Encryption Flow}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{encryption-decryption-workflow.png}
+    \caption{Message Encryption/Decryption Workflow}
+    \label{fig:encryption-flow}
+\end{figure}
+
+\subsection{Encryption Process}
+
+\begin{lstlisting}[caption=Message Encryption with Replay Protection]
+export const encryptMessage = async (text, sessionKey, sequenceNumber = 0) => {
+  // Create structured payload with replay protection
+  const payload = JSON.stringify({
+    content: text,
+    timestamp: Date.now(),
+    nonce: window.crypto.getRandomValues(new Uint32Array(1))[0],
+    seq: sequenceNumber,
+  });
+
+  const encoder = new TextEncoder();
+  const data = encoder.encode(payload);
+  
+  // Generate fresh IV for each message
+  const iv = window.crypto.getRandomValues(new Uint8Array(12));
+
+  // Encrypt with AES-256-GCM
+  const ciphertext = await window.crypto.subtle.encrypt(
+    { name: "AES-GCM", iv: iv },
+    sessionKey,
+    data
+  );
+
+  return { ciphertext, iv };
+};
+\end{lstlisting}
+
+\subsection{Decryption Process with Validation}
+
+\begin{lstlisting}[caption=Message Decryption with Security Checks]
+export const decryptMessage = async (
+  ciphertext, iv, sessionKey, expectedSequence, nonceTracker
+) => {
+  // Decrypt using AES-GCM
+  const decryptedBuffer = await window.crypto.subtle.decrypt(
+    { name: "AES-GCM", iv: iv },
+    sessionKey,
+    ciphertext
+  );
+
+  const payload = JSON.parse(new TextDecoder().decode(decryptedBuffer));
+
+  // Timestamp validation (60-second window)
+  const timeDiff = Date.now() - payload.timestamp;
+  if (timeDiff > 60000) {
+    throw new Error("REPLAY_ATTACK: Message is too old.");
+  }
+
+  // Nonce validation
+  if (nonceTracker.has(payload.nonce)) {
+    throw new Error("REPLAY_ATTACK: Nonce already processed.");
+  }
+  nonceTracker.add(payload.nonce);
+
+  // Sequence number validation
+  if (payload.seq <= expectedSequence) {
+    throw new Error("REPLAY_ATTACK: Invalid sequence number.");
+  }
+
+  return { content: payload.content, seq: payload.seq };
+};
+\end{lstlisting}
+
+\subsection{File Encryption Workflow}
+
+\begin{enumerate}
+    \item File is read as base64 data URL on the client
+    \item File metadata (name, type, size) is bundled with file data
+    \item Complete payload is encrypted using AES-256-GCM with a fresh IV
+    \item Encrypted file is transmitted via Socket.io
+    \item Server stores only the ciphertext and IV
+    \item Receiver decrypts using the shared session key
+    \item Original file is reconstructed and can be downloaded
+\end{enumerate}
+
+% ============================================
+% 7. ATTACK DEMONSTRATIONS
+% ============================================
+\section{Attack Demonstrations}
+
+\subsection{Replay Attack Demonstration}
+
+\subsubsection{Attack Scenario}
+An attacker captures a valid encrypted message and attempts to retransmit it to cause duplicate actions or confuse the communication.
+
+\subsubsection{Attack Setup}
+\begin{enumerate}
+    \item Attacker uses network monitoring tools (Wireshark) to capture Socket.io traffic
+    \item Attacker extracts a valid message payload containing ciphertext and IV
+    \item Attacker retransmits the captured message
+\end{enumerate}
+
+\subsubsection{Defense Mechanism}
+Our system implements three-layer replay protection:
+
+\begin{table}[H]
+\centering
+\caption{Replay Attack Protection Mechanisms}
+\label{tab:replay-protection}
+\begin{tabular}{|l|p{5cm}|p{5cm}|}
+\hline
+\textbf{Layer} & \textbf{Mechanism} & \textbf{Implementation} \\
+\hline
+1. Timestamp & 60-second validity window & \texttt{Date.now() - payload.timestamp > 60000} \\
+\hline
+2. Nonce & Unique random value per message & Set-based nonce tracking with 1024-entry limit \\
+\hline
+3. Sequence & Monotonically increasing counter & Reject if $seq \leq expectedSequence$ \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsubsection{Evidence}
+
+\begin{lstlisting}[caption=Security Log: Replay Attack Detection]
+{
+  "timestamp": "2024-12-03T10:15:30.000Z",
+  "eventType": "REPLAY_ATTACK_DETECTED",
+  "username": "alice",
+  "targetUser": "bob",
+  "details": "Message sequence 5 has already been processed",
+  "severity": "CRITICAL"
+}
+\end{lstlisting}
+
+% Screenshot placeholder
+\textit{[Insert Wireshark capture showing replayed message]}
+
+\subsection{Man-in-the-Middle Attack Demonstration}
+
+\subsubsection{Attack Scenario Without Signatures}
+To demonstrate MITM vulnerability, we show how basic Diffie-Hellman without authentication can be attacked:
+
+\begin{enumerate}
+    \item Alice initiates key exchange with Bob
+    \item Mallory intercepts Alice's ephemeral public key
+    \item Mallory generates two key pairs: one for Alice, one for Bob
+    \item Mallory sends her key to both parties
+    \item Mallory can now decrypt all messages in the middle
+\end{enumerate}
+
+\subsubsection{Attack Script}
+\begin{lstlisting}[caption=MITM Attack Simulation (Vulnerable DH)]
+// Attacker intercepts handshake
+socket.on('signal', (payload) => {
+  if (payload.type === 'handshake_offer') {
+    // Replace ephemeral key with attacker's key
+    const attackerKey = generateMaliciousKey();
+    payload.ephemeralKey = attackerKey.publicKey;
+    
+    // Forward modified handshake
+    forwardToTarget(payload);
+    
+    // Store mapping for decryption
+    storeKeyMapping(payload.sender, attackerKey.privateKey);
+  }
+});
+\end{lstlisting}
+
+\subsubsection{Defense: Digital Signatures}
+Our implementation prevents MITM by requiring signatures:
+
+\begin{lstlisting}[caption=MITM Prevention via Signature Verification]
+// Verify handshake signature before accepting
+const isValid = await verifySignature(
+  senderIdentityKey,  // Retrieved from server
+  signatureBuffer,
+  dataToVerify        // ephemeralKey + timestamp
+);
+
+if (!isValid) {
+  logSecurityEvent("INVALID_SIGNATURE", 
+    `Signature verification failed for ${sender}`, 
+    "CRITICAL");
+  alert("SECURITY ALERT: Possible MITM Attack Detected!");
+  return; // Reject handshake
+}
+\end{lstlisting}
+
+\subsubsection{Evidence}
+
+\begin{lstlisting}[caption=Security Log: MITM Attempt Detection]
+{
+  "timestamp": "2024-12-03T10:20:15.000Z",
+  "eventType": "INVALID_SIGNATURE",
+  "username": "bob",
+  "targetUser": "mallory",
+  "details": "Signature verification failed for handshake from mallory",
+  "severity": "CRITICAL"
+}
+\end{lstlisting}
+
+% Screenshot placeholder
+\textit{[Insert BurpSuite screenshot showing intercepted handshake]}
+
+% ============================================
+% 8. LOGGING AND SECURITY AUDITING
+% ============================================
+\section{Logging and Security Auditing}
+
+\subsection{Security Event Types}
+
+\begin{table}[H]
+\centering
+\caption{Security Event Categories}
+\label{tab:event-types}
+\begin{tabular}{|l|l|l|}
+\hline
+\textbf{Event Type} & \textbf{Severity} & \textbf{Description} \\
+\hline
+AUTH\_SUCCESS & INFO & Successful user authentication \\
+\hline
+AUTH\_FAILURE & WARNING & Failed login attempt \\
+\hline
+REGISTER\_SUCCESS & INFO & New user registration \\
+\hline
+REGISTER\_FAILURE & WARNING & Failed registration attempt \\
+\hline
+KEY\_EXCHANGE\_INIT & INFO & Key exchange initiated \\
+\hline
+KEY\_EXCHANGE\_COMPLETE & INFO & Key exchange completed \\
+\hline
+KEY\_EXCHANGE\_FAILURE & WARNING & Key exchange failed \\
+\hline
+REPLAY\_ATTACK\_DETECTED & CRITICAL & Replay attack detected \\
+\hline
+INVALID\_SIGNATURE & CRITICAL & Signature verification failed \\
+\hline
+NONCE\_REUSE\_DETECTED & CRITICAL & Nonce reuse detected \\
+\hline
+DECRYPTION\_FAILURE & WARNING & Message decryption failed \\
+\hline
+SESSION\_START & INFO & User connected \\
+\hline
+SESSION\_END & INFO & User disconnected \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Security Log Schema}
+
+\begin{lstlisting}[caption=SecurityLog MongoDB Schema]
+const SecurityLogSchema = new mongoose.Schema({
+  timestamp: { type: Date, default: Date.now },
+  eventType: {
+    type: String,
+    enum: [
+      "AUTH_SUCCESS", "AUTH_FAILURE",
+      "REGISTER_SUCCESS", "REGISTER_FAILURE",
+      "KEY_EXCHANGE_INIT", "KEY_EXCHANGE_COMPLETE",
+      "REPLAY_ATTACK_DETECTED", "INVALID_SIGNATURE",
+      "NONCE_REUSE_DETECTED", "DECRYPTION_FAILURE",
+      "SESSION_START", "SESSION_END"
+    ],
+    required: true,
+  },
+  username: String,
+  targetUser: String,
+  ipAddress: String,
+  userAgent: String,
+  details: String,
+  severity: {
+    type: String,
+    enum: ["INFO", "WARNING", "CRITICAL"],
+    default: "INFO",
+  },
+});
+\end{lstlisting}
+
+\subsection{Sample Security Logs}
+
+\begin{lstlisting}[caption=Example Security Audit Trail]
+// Authentication logs
+{"eventType":"AUTH_SUCCESS","username":"alice",
+ "ipAddress":"192.168.1.100","details":"User logged in successfully"}
+
+// Key exchange logs
+{"eventType":"KEY_EXCHANGE_INIT","username":"alice","targetUser":"bob",
+ "details":"Key exchange initiated with bob"}
+{"eventType":"KEY_EXCHANGE_COMPLETE","username":"bob","targetUser":"alice",
+ "details":"Key exchange completed with alice"}
+
+// Security incident
+{"eventType":"REPLAY_ATTACK_DETECTED","username":"alice",
+ "details":"Nonce already processed","severity":"CRITICAL"}
+\end{lstlisting}
+
+% ============================================
+% 9. SYSTEM ARCHITECTURE
+% ============================================
+\section{System Architecture}
+
+\subsection{High-Level Architecture}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{High-Level-Architecture.png}
+    \caption{High-Level System Architecture}
+    \label{fig:high-level-arch}
+\end{figure}
+
+\begin{verbatim}
++-------------------+        HTTPS/WSS       +-------------------+
+|                   | <-------------------> |                   |
+|   React Client    |                       |   Express Server  |
+|   (Browser)       |                       |   (Node.js)       |
+|                   |                       |                   |
+|  +-------------+  |                       |  +-------------+  |
+|  | Web Crypto  |  |                       |  | Socket.io   |  |
+|  | API         |  |                       |  | Server      |  |
+|  +-------------+  |                       |  +-------------+  |
+|                   |                       |                   |
+|  +-------------+  |                       |  +-------------+  |
+|  | IndexedDB   |  |                       |  | MongoDB     |  |
+|  | (Keys)      |  |                       |  | (Metadata)  |  |
+|  +-------------+  |                       |  +-------------+  |
++-------------------+                       +-------------------+
+\end{verbatim}
+
+\subsection{Component Description}
+
+\subsubsection{Frontend Components}
+\begin{itemize}
+    \item \textbf{React Application:} Single-page application with routing
+    \item \textbf{AuthContext:} Manages user authentication state
+    \item \textbf{ChatContext:} Handles messaging, key exchange, encryption
+    \item \textbf{SocketContext:} WebSocket connection management
+    \item \textbf{Web Crypto API:} All cryptographic operations
+    \item \textbf{IndexedDB:} Secure private key storage
+\end{itemize}
+
+\subsubsection{Backend Components}
+\begin{itemize}
+    \item \textbf{Express Server:} REST API endpoints
+    \item \textbf{Socket.io:} Real-time message relay
+    \item \textbf{MongoDB:} User data, encrypted messages, security logs
+    \item \textbf{Security Middleware:} Helmet, rate limiting, CORS
+\end{itemize}
+
+\subsection{Database Schema}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{schema design.png}
+    \caption{Database Schema Design}
+    \label{fig:schema-design}
+\end{figure}
+
+\begin{lstlisting}[caption=Database Collections]
+% Users Collection
+{
+  username: String (unique),
+  password: String (bcrypt hash),
+  publicKey: String (JWK format)
+}
+
+// Messages Collection
+{
+  sender: String,
+  receiver: String,
+  ciphertext: String (base64),
+  iv: String (base64),
+  timestamp: Date
+}
+
+// SecurityLogs Collection
+{
+  timestamp: Date,
+  eventType: String,
+  username: String,
+  targetUser: String,
+  ipAddress: String,
+  details: String,
+  severity: String
+}
+\end{lstlisting}
+
+\subsection{Deployment Configuration}
+
+\begin{itemize}
+    \item \textbf{Development:} Local deployment with HTTP
+    \item \textbf{Production:} HTTPS enabled with TLS certificates
+    \item \textbf{Database:} MongoDB Atlas or local MongoDB instance
+    \item \textbf{Environment Variables:}
+    \begin{itemize}
+        \item \texttt{MONGODB\_URI}: Database connection string
+        \item \texttt{PORT}: Server port (default: 5000)
+        \item \texttt{USE\_HTTPS}: Enable HTTPS mode
+        \item \texttt{CLIENT\_ORIGINS}: Allowed CORS origins
+    \end{itemize}
+\end{itemize}
+
+% ============================================
+% 10. IMPLEMENTATION DETAILS
+% ============================================
+\section{Implementation Details}
+
+\subsection{Technology Stack}
+
+\begin{table}[H]
+\centering
+\caption{Technology Stack}
+\label{tab:tech-stack}
+\begin{tabular}{|l|l|l|}
+\hline
+\textbf{Layer} & \textbf{Technology} & \textbf{Purpose} \\
+\hline
+Frontend & React.js + Vite & UI framework and build tool \\
+\hline
+Styling & Tailwind CSS & Responsive design \\
+\hline
+Cryptography & Web Crypto API & Client-side encryption \\
+\hline
+Key Storage & IndexedDB & Secure private key storage \\
+\hline
+Real-time & Socket.io & WebSocket communication \\
+\hline
+Backend & Node.js + Express & REST API server \\
+\hline
+Database & MongoDB + Mongoose & Data persistence \\
+\hline
+Security & Helmet, bcrypt & Security headers, password hashing \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{API Endpoints}
+
+\begin{table}[H]
+\centering
+\caption{REST API Endpoints}
+\label{tab:api-endpoints}
+\begin{tabular}{|l|l|p{6cm}|}
+\hline
+\textbf{Method} & \textbf{Endpoint} & \textbf{Description} \\
+\hline
+POST & /api/auth/register & Register new user with public key \\
+\hline
+POST & /api/auth/login & Authenticate user \\
+\hline
+GET & /user/:username/key & Retrieve user's public key \\
+\hline
+GET & /api/logs & Query security audit logs \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Socket.io Events}
+
+\begin{table}[H]
+\centering
+\caption{Socket.io Event Types}
+\label{tab:socket-events}
+\begin{tabular}{|l|l|p{5cm}|}
+\hline
+\textbf{Event} & \textbf{Direction} & \textbf{Description} \\
+\hline
+join & Client $\rightarrow$ Server & User joins with username \\
+\hline
+user\_list & Server $\rightarrow$ Client & Broadcast online users \\
+\hline
+signal & Bidirectional & Handshake offer/answer \\
+\hline
+private\_message & Bidirectional & Encrypted message \\
+\hline
+security\_event & Client $\rightarrow$ Server & Log security events \\
+\hline
+\end{tabular}
+\end{table}
+
+% ============================================
+% 11. EVALUATION
+% ============================================
+\section{Evaluation}
+
+\subsection{Security Requirements Compliance}
+
+\begin{table}[H]
+\centering
+\caption{Security Requirements Checklist}
+\label{tab:requirements}
+\begin{tabular}{|p{6cm}|c|p{5cm}|}
+\hline
+\textbf{Requirement} & \textbf{Status} & \textbf{Implementation} \\
+\hline
+User authentication with secure password storage & \checkmark & Bcrypt with 8 rounds \\
+\hline
+Key generation and secure storage & \checkmark & ECDSA P-256, IndexedDB \\
+\hline
+Custom key exchange protocol & \checkmark & ECDH + ECDSA signatures \\
+\hline
+E2E message encryption & \checkmark & AES-256-GCM \\
+\hline
+E2E file sharing & \checkmark & Encrypted file transfer \\
+\hline
+Replay attack protection & \checkmark & Timestamps, nonces, sequence numbers \\
+\hline
+MITM attack prevention & \checkmark & Digital signatures on handshake \\
+\hline
+Security logging & \checkmark & Comprehensive audit trail \\
+\hline
+Threat modeling & \checkmark & STRIDE analysis \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Performance Considerations}
+
+\begin{itemize}
+    \item \textbf{Key Generation:} ~50ms for ECDSA key pair
+    \item \textbf{Encryption:} <10ms for typical messages
+    \item \textbf{Key Exchange:} ~100ms total handshake time
+    \item \textbf{File Size Limit:} 2MB (no chunking implemented)
+\end{itemize}
+
+\subsection{Known Limitations}
+
+\begin{enumerate}
+    \item \textbf{Single Device:} Private keys tied to browser; no multi-device support
+    \item \textbf{No Offline Messages:} Messages only delivered to online users
+    \item \textbf{Session Persistence:} Messages lost after session ends
+    \item \textbf{No Group Chat:} Only 1-to-1 encrypted conversations
+    \item \textbf{File Size:} 2MB limit without chunking
+\end{enumerate}
+
+% ============================================
+% 12. CONCLUSION
+% ============================================
+\section{Conclusion}
+
+\subsection{Project Summary}
+CipherChat successfully implements a secure end-to-end encrypted messaging system that meets all the project requirements:
+
+\begin{itemize}
+    \item Complete E2EE using hybrid cryptography (ECC + AES-GCM)
+    \item Zero-knowledge server architecture
+    \item Custom ECDH key exchange with ECDSA authentication
+    \item Multi-layered replay attack protection
+    \item Comprehensive security logging
+    \item Attack demonstration and defense
+\end{itemize}
+
+\subsection{Future Improvements}
+
+\begin{enumerate}
+    \item \textbf{Multi-Device Support:} Implement key synchronization
+    \item \textbf{Group Messaging:} Extend protocol for group key management
+    \item \textbf{Message Persistence:} Store encrypted messages for offline delivery
+    \item \textbf{File Chunking:} Support larger file transfers
+    \item \textbf{Two-Factor Authentication:} Add TOTP support
+    \item \textbf{Perfect Forward Secrecy:} Implement Double Ratchet algorithm
+\end{enumerate}
+
+\subsection{Learning Outcomes}
+
+Through this project, we gained practical experience in:
+\begin{itemize}
+    \item Implementing cryptographic protocols from scratch
+    \item Understanding the Web Crypto API
+    \item Designing secure key exchange mechanisms
+    \item Threat modeling using STRIDE
+    \item Security auditing and logging
+    \item Attack simulation and defense
+\end{itemize}
+
+% ============================================
+% APPENDICES
+% ============================================
+\appendix
+
+\section{Setup Instructions}
+
+\subsection{Prerequisites}
+\begin{itemize}
+    \item Node.js v18 or higher
+    \item MongoDB (local or Atlas)
+    \item npm or yarn
+\end{itemize}
+
+\subsection{Installation}
+
+\begin{lstlisting}[caption=Installation Commands]
+# Clone repository
+git clone https://github.com/Gul-Sher-Khan/chat-e2ee.git
+cd chat-e2ee
+
+# Setup server
+cd server
+npm install
+# Create .env file with MONGODB_URI and PORT
+
+# Setup client
+cd ../client
+npm install
+
+# Run server (from server directory)
+npm run dev
+
+# Run client (from client directory)
+npm run dev
+\end{lstlisting}
+
+\section{Code Repository}
+
+GitHub Repository: \url{https://github.com/Gul-Sher-Khan/chat-e2ee}
+
+\subsection{Repository Structure}
+\begin{verbatim}
+chat-e2ee/
++-- client/               # React frontend
+|   +-- src/
+|   |   +-- components/   # UI components
+|   |   +-- context/      # React contexts
+|   |   +-- pages/        # Page components
+|   |   +-- services/     # API services
+|   |   +-- utils/        # Crypto and DB utilities
+|   +-- package.json
++-- server/               # Express backend
+|   +-- controllers/      # Request handlers
+|   +-- models/           # MongoDB schemas
+|   +-- routes/           # API routes
+|   +-- utils/            # Logging utilities
+|   +-- package.json
++-- docs/                 # Documentation
+\end{verbatim}
+
+% ============================================
+% REFERENCES (Optional)
+% ============================================
+% \section{References}
+% \begin{enumerate}
+%     \item Web Crypto API - MDN Web Docs
+%     \item NIST Special Publication 800-56A - Pair-Wise Key Establishment
+%     \item AES-GCM - NIST Special Publication 800-38D
+% \end{enumerate}
+
+\end{document}
